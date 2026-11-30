@@ -535,7 +535,7 @@ h3 { font-size: 1rem; line-height: 1.35; }
 }
 
 @media (max-width: 900px) {
-    .rodape-grade { grid-template-columns: 1fr 1fr; }
+    .largura.rodape-grade { grid-template-columns: 1fr 1fr; }
     .rodape-marca { grid-column: 1 / -1; }
 }
 
