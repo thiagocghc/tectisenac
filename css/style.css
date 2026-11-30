@@ -479,17 +479,68 @@ h3 { font-size: 1rem; line-height: 1.35; }
 
 /* Rodapé */
 .rodape {
-    padding: 28px 0;
     border-top: 1px solid var(--linha);
+    background: var(--superficie);
     color: var(--texto-suave);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
 }
 
-.rodape-barra {
+/* Régua de portas, como o painel de patch de um rack */
+.rodape-portas {
+    height: 14px;
+    background:
+        radial-gradient(circle at center, var(--fundo) 0 3px, transparent 3.5px) 0 0 / 22px 14px repeat-x,
+        var(--superficie-2);
+    border-bottom: 1px solid var(--linha);
+}
+
+.largura.rodape-grade {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr;
+    gap: 40px clamp(2rem, 6vw, 5rem);
+    padding-top: 56px;
+    padding-bottom: 48px;
+}
+
+.rodape-marca p {
+    margin-top: 16px;
+    max-width: 40ch;
+}
+
+.rodape-col h2 {
+    margin-bottom: 16px;
+    font-family: var(--fonte-corpo);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.rodape-col li + li { margin-top: 10px; }
+
+.rodape-col a,
+.rodape-topo { transition: color 0.2s; }
+
+.rodape-col a:hover,
+.rodape-topo:hover { color: var(--neon); }
+
+.largura.rodape-barra {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 8px 24px;
+    padding-top: 20px;
+    padding-bottom: 24px;
+    border-top: 1px solid var(--linha);
+    font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+    .largura.rodape-grade { grid-template-columns: 1fr 1fr; }
+    .rodape-marca { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+    .largura.rodape-grade { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 32px; }
 }
 
 /* Página de contato */
